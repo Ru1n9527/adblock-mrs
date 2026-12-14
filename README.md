@@ -1,13 +1,13 @@
 # adblock-mrs
 
-[![Daily sync](https://github.com/KANGKKKKKKK/adblock-mrs/actions/workflows/sync.yml/badge.svg)](https://github.com/KANGKKKKKKK/adblock-mrs/actions/workflows/sync.yml)
+[![Daily sync](https://github.com/Ru1n9527/adblock-mrs/actions/workflows/sync.yml/badge.svg)](https://github.com/Ru1n9527/adblock-mrs/actions/workflows/sync.yml)
 
 将 [HaGeZi PRO mini](https://github.com/hagezi/dns-blocklists) 的官方 `wildcard/pro.mini-onlydomains.txt` 转为 mihomo `behavior: domain` / `format: mrs`，每日同步。**不是 HaGeZi 官方 MRS 服务，也不声称规则原创。** 不 fork 或同步整个规则库，不混入其他列表。
 
 ## 订阅
 
 ```text
-https://raw.githubusercontent.com/KANGKKKKKKK/adblock-mrs/dist/hagezi-pro-mini.mrs
+https://raw.githubusercontent.com/Ru1n9527/adblock-mrs/dist/hagezi-pro-mini.mrs
 ```
 
 ```yaml
@@ -17,7 +17,7 @@ rule-providers:
     behavior: domain
     format: mrs
     path: ./rule_provider/hagezi-pro-mini.mrs
-    url: https://raw.githubusercontent.com/KANGKKKKKKK/adblock-mrs/dist/hagezi-pro-mini.mrs
+    url: https://raw.githubusercontent.com/Ru1n9527/adblock-mrs/dist/hagezi-pro-mini.mrs
     interval: 86400
 ```
 
@@ -36,7 +36,7 @@ PRO mini 沿用 Pro 的拦截取舍，只是裁剪长尾/体积；条目更少�
 - 只有全部成功后，独立最小写权限 job 原子推进 `dist` Git 分支。下载/转换/验证失败不会触碰上一版。非 force push 与旧 dist commit 守卫防并发覆盖。
 - 规则语义集合、MRS 和许可证均未变化时，不新建 dist commit、不发布；仅上游时间注释变化也不会无意义发布。此时 metadata 保持上次真正发布的来源，而本次检查记录留在 Actions。
 
-[`dist`](https://github.com/KANGKKKKKKK/adblock-mrs/tree/dist) 包含：
+[`dist`](https://github.com/Ru1n9527/adblock-mrs/tree/dist) 包含：
 
 | 文件 | 用途 |
 | --- | --- |
