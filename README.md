@@ -9,4 +9,4 @@ This is an unofficial format conversion; no blocking categories are added.
 - `metadata.json`: immutable upstream/build commits, hashes, counts and delta summary
 - `SHA256SUMS`, `LICENSE`, `NOTICE`: integrity and attribution
 
-Build scripts and review instructions: https://github.com/KANGKKKKKKK/adblock-mrs
+Build scripts and review instructions: https://github.com/Ru1n9527/adblock-mrs
