@@ -11,53 +11,53 @@
     "version": "v1.19.34"
   },
   "delta": {
-    "added": 1625,
+    "added": 918,
     "added_sample": [
-      "0305.org",
-      "0b8igaax.xyz",
-      "0feta-843324.sbs",
-      "0feta-8434.sbs",
-      "104processors.net",
-      "123-hp.us",
-      "18922v271n2.top",
-      "2475april2024.com",
-      "2s834jr0a.com",
-      "2ykctmy6vupeigykz52xmcgojru8mpok86.cfd",
-      "346234-google.com",
-      "3p.ampproject.net",
-      "3t4y5jhtgr333.shop",
-      "4wmarketplace.com",
-      "50dw.buzz",
-      "567mm.live",
-      "5ez1vpzobv.com",
-      "5tw1.com",
-      "66edf5sacasfdml237vm90sdl23k.xyz",
-      "6pgh.com"
-    ],
-    "delta_sha256": "2585b87e13d2c3422ea7914483f7e3ba0e083d6b968c5015fea2d8708da65fef",
-    "net": 710,
-    "removed": 915,
-    "removed_sample": [
-      "06t61ogyqt.com",
-      "0855k.com",
-      "1-rx-shop.com",
-      "1816065.com",
-      "191redwin.com",
-      "1riub.com",
-      "2agency.net",
-      "2q09zlupl7.com",
-      "32485.app",
-      "330824.com",
-      "3yj762zel0.com",
-      "40c0tbqi5f.com",
-      "4asianporn.com",
+      "0538ly.cn",
+      "1000uc.com",
+      "1004ses.com",
+      "1111tachinomi.com",
+      "111obmen.top",
+      "13ymospvsp.com",
+      "1lriwsf.cyou",
+      "288sc.icu",
+      "32i45wr1r4v6qhrhyuxvkm7uz5xfu.cfd",
+      "36njfvfr31bo5tw.cfd",
+      "440functions.net",
+      "48328f40df.com",
+      "50filmyzilla.com",
+      "54341.shop",
       "5wzgtq8dpk.com",
-      "622919a.buzz",
-      "657402845788.sbs",
-      "6mfdtibxf1.com",
-      "6n2443d64.com",
-      "749558.com",
-      "86w26080j6.com"
+      "614973825.sbs",
+      "68winbox.com",
+      "71351.top",
+      "789bet.fr",
+      "8d9d6075aac55546c2c0c6ca362a2ae143c340c03627a71eeccdc7ff.com"
+    ],
+    "delta_sha256": "19bd3697b35867e41f1bfa41f6b9b8835af8dd2c6ac5b50def2e36be2b3832a0",
+    "net": -222,
+    "removed": 1140,
+    "removed_sample": [
+      "02138mag.com",
+      "023rcsc.com",
+      "03192-g4091.skin",
+      "03nlvk-3xo43-lut5i-lu9-n95ug.pages.dev",
+      "0691323-coinbase.com",
+      "0nbwsbpng.com",
+      "100100.net",
+      "123-hp.us",
+      "123movieshit.com",
+      "123moviesoriginal.com",
+      "16582330.nl-graphql.metrics-admin-r2.sussybaka.store",
+      "1phnr4w78.com",
+      "236855.com",
+      "399202.com",
+      "43kb-jkp121.metrics-south-943.node-79twf-253.sussybaka.store",
+      "450218.web-office-v3.east-ca-analytics.sussybaka.store",
+      "495877dc8.analytics-356e750.sussybaka.org",
+      "4k7kca7aj0s4.top",
+      "4xxx.xyz",
+      "57883.net"
     ]
   },
   "files": {
@@ -74,42 +74,42 @@
       "sha256": "6b1c4b40be7f4ff9952ae2ad0fafca5be0609c0d8f311741c1f3b04200053f8b"
     },
     "hagezi-pro-mini.mrs": {
-      "bytes": 1104339,
-      "sha256": "25ad52e72178046570999b943bffa246ab4966ce3a4811764023eb56e0f0da4a"
+      "bytes": 1101735,
+      "sha256": "37ec5506d1eea31f2ad5263d226977af7dedf3ec243ced9ef097196f8da02b18"
     },
     "hagezi-pro-mini.txt": {
-      "bytes": 2827404,
-      "sha256": "32373b9e938cf2080f6cea3394f91b537375ee499a6e12b92111432cbf2148c0"
+      "bytes": 2821828,
+      "sha256": "56a3cbc2be0c52275faf65ea57ece7210dbf428f37f4df18a26b9dc5379e5714"
     },
     "source.txt": {
-      "bytes": 2579497,
-      "sha256": "2b012a3d3e512eb227105e9e1da2ad55b452e690d2d6a9510f7c6f8779e537db"
+      "bytes": 2574365,
+      "sha256": "97ead2ed08db8b0c50daa07e83f45784c6e676cd42ba7ada1750d9d455be1d05"
     }
   },
-  "generated_at": "2026-12-20T14:40:03.297201+00:00",
+  "generated_at": "2026-12-21T17:58:45.958276+00:00",
   "guard": {
-    "churn_ratio": 0.020529068028805355,
-    "count_change_ratio": 0.0057384402757684255,
+    "churn_ratio": 0.016538489356059692,
+    "count_change_ratio": 0.0017840352949685383,
     "large_change": false,
     "manual_approval": null
   },
-  "previous_dist_commit": "3270999a12c21c9df6bd1e057eb81979edd421c2",
+  "previous_dist_commit": "fcfc86cff9d0c7354317ff883c5e3fd5ba8c91bb",
   "repository": "Ru1n9527/adblock-mrs",
   "roundtrip": {
     "complete_set_equal": true,
-    "count": 124437,
-    "sha256": "32373b9e938cf2080f6cea3394f91b537375ee499a6e12b92111432cbf2148c0"
+    "count": 124215,
+    "sha256": "56a3cbc2be0c52275faf65ea57ece7210dbf428f37f4df18a26b9dc5379e5714"
   },
-  "rule_count": 124437,
+  "rule_count": 124215,
   "schema_version": 1,
-  "semantic_sha256": "32373b9e938cf2080f6cea3394f91b537375ee499a6e12b92111432cbf2148c0",
+  "semantic_sha256": "56a3cbc2be0c52275faf65ea57ece7210dbf428f37f4df18a26b9dc5379e5714",
   "upstream": {
-    "commit": "50329e4e4e22b58a90d83defd973c8206d1464e4",
+    "commit": "0acbd1043d9acceb608cbb1d8852b04d8d06171e",
     "path": "wildcard/pro.mini-onlydomains.txt",
     "repository": "hagezi/dns-blocklists",
-    "source_sha256": "2b012a3d3e512eb227105e9e1da2ad55b452e690d2d6a9510f7c6f8779e537db",
-    "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/50329e4e4e22b58a90d83defd973c8206d1464e4/wildcard/pro.mini-onlydomains.txt",
-    "version": "2026.1220.0749.38"
+    "source_sha256": "97ead2ed08db8b0c50daa07e83f45784c6e676cd42ba7ada1750d9d455be1d05",
+    "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/0acbd1043d9acceb608cbb1d8852b04d8d06171e/wildcard/pro.mini-onlydomains.txt",
+    "version": "2026.1221.1505.32"
   },
-  "workflow_run": "https://github.com/Ru1n9527/adblock-mrs/actions/runs/50638710704"
+  "workflow_run": "https://github.com/Ru1n9527/adblock-mrs/actions/runs/50863820875"
 }
