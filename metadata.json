@@ -11,53 +11,53 @@
     "version": "v1.19.34"
   },
   "delta": {
-    "added": 1266,
+    "added": 1010,
     "added_sample": [
-      "001pr.com",
-      "00px.com.br",
-      "123cabinets.com",
-      "158vpn.com",
-      "1nto.com",
-      "234.hr",
-      "234doo.com",
-      "282828102.sbs",
-      "320120g-g409d2.buzz",
-      "5wzgtq8dpk.com",
-      "5yxzt2wnq6pcge.cfd",
-      "63wtvn4rt3.com",
-      "6651tp.com",
-      "7sag.com",
-      "7searchppc.com",
-      "8f5rezerwacji4vb.top",
-      "8voyzzf4x84znnwl4bxp3tiuuw6t.cfd",
-      "a--ds.com",
-      "abacasloessal.click",
-      "abductkhatri.rest"
+      "002302.com",
+      "010pj.com",
+      "0123movieson.pro",
+      "017.us",
+      "04543bc0.org",
+      "0qo1.com",
+      "11662be0.org",
+      "123ovies.com",
+      "141-r.com",
+      "18zipai.info",
+      "21fcc982.org",
+      "21shebao.com",
+      "22fd5ve0x.com",
+      "2475april2024.com",
+      "247d1dbf.org",
+      "2a314941.org",
+      "2c10a1a2.org",
+      "2p5nv4lhv9zo17xrr3io.cfd",
+      "2uhv.com",
+      "35960504.org"
     ],
-    "delta_sha256": "7276fec5ee3a8826acd1978aefd1277ba6744aa5b3b9b7f55f4ba9dbb957a642",
-    "net": 458,
-    "removed": 808,
+    "delta_sha256": "6ebaa289c56274caa3cdc3875b1efb602c41a6fa610614d9d4fa0f5d0b988aa8",
+    "net": -455,
+    "removed": 1465,
     "removed_sample": [
-      "05pq6.top",
-      "0tzyd4dq8c.com",
-      "1inch.claims",
-      "1zhwpz68ccj211mgmyrc2fm2rty.cfd",
-      "205h.today",
-      "217th.com",
-      "2s834jr0a.com",
-      "2tgef65u8molz1wqcz8485.cfd",
-      "30kr.com",
-      "3d170.com",
-      "5pb5kbx4i5.com",
-      "60telford.com",
-      "610ci4yu5.com",
-      "71692fai4cc0.com",
-      "91nkkk.com",
-      "9qmcggtqywx1krm.cfd",
-      "ab.dns-finder.com",
-      "abbeyintervalfetched.com",
-      "abbraimbro.casa",
-      "abdicatedmumchanceevolved.com"
+      "007angels.com",
+      "02dabdd7.org",
+      "0305.org",
+      "0nput.com",
+      "1-rx-shop.com",
+      "104processors.net",
+      "110eafa9.org",
+      "158vpn.com",
+      "19386e43.org",
+      "1ae64976.org",
+      "1b3a69e7.org",
+      "1jvq7rk6wqg2mzq6jnimmntmut.cfd",
+      "2188cf81.org",
+      "21ojgpuwg6.com",
+      "2238bf6c.org",
+      "22a7ab4e.org",
+      "24med.net",
+      "269f330a.org",
+      "2c81e75e.org",
+      "2omfz9ygz2.com"
     ]
   },
   "files": {
@@ -74,42 +74,42 @@
       "sha256": "6b1c4b40be7f4ff9952ae2ad0fafca5be0609c0d8f311741c1f3b04200053f8b"
     },
     "hagezi-pro-mini.mrs": {
-      "bytes": 1104359,
-      "sha256": "df7cdd98157862f3881022f4c24bc5c2d4439173ca31aca5b322e1bb0cd799bd"
+      "bytes": 1099031,
+      "sha256": "cb02cf0f76a558ff7ebb0064fbd03a859501abd03b5f7ab6bd4bcafab18668d6"
     },
     "hagezi-pro-mini.txt": {
-      "bytes": 2826677,
-      "sha256": "87ba4820ba5965710890eb2e105667576298b4ff72b3764c36d3d8594f71e3ce"
+      "bytes": 2816928,
+      "sha256": "f5278b6291543dda7488c4254518c8d10a87179d794ec4bf81ecee73ece4e5d4"
     },
     "source.txt": {
-      "bytes": 2578756,
-      "sha256": "f1916dd191b942947e0505d9c10e1686ea751a17dc6e4b21ce56bcac5672c8b4"
+      "bytes": 2569917,
+      "sha256": "fcd3e3272e4e838b5b9837871860ed0761d392e5cd5720bd9f27b8ee961f44e2"
     }
   },
-  "generated_at": "2026-12-24T15:45:35.061923+00:00",
+  "generated_at": "2026-12-25T15:49:10.257676+00:00",
   "guard": {
-    "churn_ratio": 0.016727695062345747,
-    "count_change_ratio": 0.0036939654477118385,
+    "churn_ratio": 0.019888463887371026,
+    "count_change_ratio": 0.0036562630580823504,
     "large_change": false,
     "manual_approval": null
   },
-  "previous_dist_commit": "5d24b20545b727af928cb7e7c83b71691ee74d83",
+  "previous_dist_commit": "36e332de9920f3c365c472cecaca6cd99f9cbdef",
   "repository": "Ru1n9527/adblock-mrs",
   "roundtrip": {
     "complete_set_equal": true,
-    "count": 124444,
-    "sha256": "87ba4820ba5965710890eb2e105667576298b4ff72b3764c36d3d8594f71e3ce"
+    "count": 123989,
+    "sha256": "f5278b6291543dda7488c4254518c8d10a87179d794ec4bf81ecee73ece4e5d4"
   },
-  "rule_count": 124444,
+  "rule_count": 123989,
   "schema_version": 1,
-  "semantic_sha256": "87ba4820ba5965710890eb2e105667576298b4ff72b3764c36d3d8594f71e3ce",
+  "semantic_sha256": "f5278b6291543dda7488c4254518c8d10a87179d794ec4bf81ecee73ece4e5d4",
   "upstream": {
-    "commit": "0e5f9920ce55bab1bd1d07941f19222dc43ceeae",
+    "commit": "a3a9747c7cbba1f53de54d6773c25967e97230ca",
     "path": "wildcard/pro.mini-onlydomains.txt",
     "repository": "hagezi/dns-blocklists",
-    "source_sha256": "f1916dd191b942947e0505d9c10e1686ea751a17dc6e4b21ce56bcac5672c8b4",
-    "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/0e5f9920ce55bab1bd1d07941f19222dc43ceeae/wildcard/pro.mini-onlydomains.txt",
-    "version": "2026.1224.1107.45"
+    "source_sha256": "fcd3e3272e4e838b5b9837871860ed0761d392e5cd5720bd9f27b8ee961f44e2",
+    "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/a3a9747c7cbba1f53de54d6773c25967e97230ca/wildcard/pro.mini-onlydomains.txt",
+    "version": "2026.1225.1506.52"
   },
-  "workflow_run": "https://github.com/Ru1n9527/adblock-mrs/actions/runs/51617743041"
+  "workflow_run": "https://github.com/Ru1n9527/adblock-mrs/actions/runs/51809712960"
 }
