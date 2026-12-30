@@ -49,6 +49,7 @@ jobs:
       - name: Download immutable snapshot, validate and roundtrip
         id: build
         env:
+          GITHUB_API_TOKEN: ${{ github.token }}
           INPUT_UPSTREAM_COMMIT: ${{ inputs.upstream_commit }}
           INPUT_REVIEWED_SOURCE_SHA256: ${{ inputs.reviewed_source_sha256 }}
           INPUT_REVIEWED_DELTA_SHA256: ${{ inputs.reviewed_delta_sha256 }}

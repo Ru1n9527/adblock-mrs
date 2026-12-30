@@ -14,11 +14,14 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 UA = 'Mozilla/5.0 (adblock-mrs; auditable rule conversion)'
+API_PREFIX = 'https://api.github.com/'
+TRANSIENT_STATUS = {429, 500, 502, 503, 504}
 UPSTREAM = 'hagezi/dns-blocklists'
 SOURCE_PATH = 'wildcard/pro.mini-onlydomains.txt'
 HEX40 = re.compile(r'[0-9a-f]{40}')
@@ -83,12 +86,36 @@ def parse_roundtrip(data):
     require(len(lines) == len(set(lines)), 'roundtrip has duplicates')
     return set(lines)
 
+def request_headers(url):
+    headers = {'User-Agent': UA, 'Accept': 'application/vnd.github+json' if url.startswith(API_PREFIX) else '*/*'}
+    token = os.environ.get('GITHUB_API_TOKEN', '').strip()
+    # Read-only token is sent to api.github.com metadata requests only; never to
+    # raw.githubusercontent.com or release downloads, and it is never printed.
+    if token and url.startswith(API_PREFIX):
+        headers['Authorization'] = 'Bearer ' + token
+    return headers
+
 def fetch(url, limit=30_000_000):
     require(url.startswith('https://'), 'HTTPS required')
-    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/vnd.github+json' if url.startswith('https://api.github.com/') else '*/*'})
-    with urllib.request.urlopen(req, timeout=90) as response:
-        require(response.status == 200 and response.url.startswith('https://'), 'invalid HTTP response')
-        data = response.read(limit + 1)
+    req = urllib.request.Request(url, headers=request_headers(url))
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=90) as response:
+                require(response.status == 200 and response.url.startswith('https://'), 'invalid HTTP response')
+                data = response.read(limit + 1)
+            break
+        except urllib.error.HTTPError as error:
+            if error.code in TRANSIENT_STATUS and attempt < 3:
+                time.sleep(2 ** (attempt + 1))
+                continue
+            if error.code == 403 and error.headers.get('x-ratelimit-remaining') == '0':
+                raise Failure('GitHub API rate limit exhausted; GITHUB_API_TOKEN is required for api.github.com') from None
+            raise
+        except (urllib.error.URLError, TimeoutError):
+            if attempt < 3:
+                time.sleep(2 ** (attempt + 1))
+                continue
+            raise
     require(len(data) <= limit, 'download size limit exceeded')
     return data
 
@@ -154,7 +181,7 @@ def converter(lock, work):
     return path, {**asset, 'architecture': arch, 'binary_sha256': sha(binary), 'version': lock['version'], 'source_commit': lock['source_commit']}
 
 def run_convert(binary, fmt, source, dest, work):
-    # No inherited token/credential environment; no daemon/config/GUI is started.
+    # No inherited token/credential environment; GITHUB_API_TOKEN is not passed here.
     env = {'PATH': '/usr/bin:/bin', 'HOME': str(work), 'LANG': 'C.UTF-8'}
     r = subprocess.run([str(binary), 'convert-ruleset', 'domain', fmt, str(source), str(dest)], env=env, cwd=work, capture_output=True, timeout=180)
     require(r.returncode == 0 and dest.is_file() and dest.stat().st_size > 0, 'converter failed')

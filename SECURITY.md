@@ -38,9 +38,18 @@ mirror, unpinned installation script, or package-manager dependency is used.
 
 ## Privilege separation
 
-Top-level permissions are empty. Build gets contents:read only. The converter is
-run with a small clean environment, no inherited token variables and no config
-or service startup. Publish is a fresh job/checkout with contents:write only; it
+Top-level permissions are empty. Build gets contents:read only. The workflow
+passes the job's ephemeral read-only `github.token` as `GITHUB_API_TOKEN`;
+`sync.py` attaches it **only** to `https://api.github.com/` metadata requests
+(resolving the upstream `main` commit and reading the current `dist` ref). It is
+never sent to raw.githubusercontent.com or release-download hosts and never
+printed or written into logs, metadata or artifacts. Unauthenticated REST calls
+from shared GitHub-hosted runner IPs hit the 60-requests/hour limit (observed as
+HTTP 403 "rate limit exceeded"). Transient 429/5xx/network failures are retried
+up to three times with backoff; a rate-limit 403 still fails closed immediately.
+The converter is run with a small clean environment that excludes
+`GITHUB_API_TOKEN` and other runner variables, with no config or service
+startup. Publish is a fresh job/checkout with contents:write only; it
 never executes the converter or source data. It verifies a strict filename
 allowlist, hashes, sizes, count, roundtrip marker, exact code commit and repository.
 It refuses unknown existing dist files. Only a regular non-force Git push to
@@ -58,3 +67,6 @@ not a malicious maintainer replacing both files and hashes. The consumer must
 validate network reachability; existing caches do not prove an HTTP download.
 Daily scheduling is best effort. Retained dist Git history supports source
 comparison and rollback. The workflow never removes history by force-pushing.
+No repository secrets are configured or read; the only credential used in the
+build job is the workflow run's own short-lived, read-only `github.token`, and
+the publish job additionally uses its own `github.token` for the `dist` push.

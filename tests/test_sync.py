@@ -1,8 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-only
 import importlib.util
 import json
+import os
 from pathlib import Path
 import unittest
+import urllib.error
 from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location('sync', Path(__file__).resolve().parents[1]/'scripts/sync.py')
@@ -95,5 +97,82 @@ class GuardsTests(unittest.TestCase):
         for asset in lock['assets'].values():
             self.assertRegex(asset['sha256'],r'^[0-9a-f]{64}$')
             self.assertIn('/releases/download/'+lock['version']+'/',asset['url'])
+
+class FakeResponse:
+    def __init__(self, data=b'ok', url='https://api.github.com/x'):
+        self.status = 200
+        self.url = url
+        self._data = data
+
+    def __enter__(self): return self
+
+    def __exit__(self, *exc): return False
+
+    def read(self, n=-1):
+        chunk, self._data = self._data[:n], self._data[n:]
+        return chunk
+
+class FetchTests(unittest.TestCase):
+    def setUp(self):
+        self.requests = []
+        def fake_urlopen(req, timeout=0):
+            self.requests.append(req)
+            return FakeResponse(url=req.full_url)
+        patcher = patch.object(sync.urllib.request, 'urlopen', fake_urlopen)
+        patcher.start(); self.addCleanup(patcher.stop)
+        env = patch.dict(os.environ, {'GITHUB_API_TOKEN': ' dummy-token '})
+        env.start(); self.addCleanup(env.stop)
+
+    def test_token_sent_only_to_api_host(self):
+        commit = 'a' * 40
+        sync.fetch('https://api.github.com/repos/hagezi/dns-blocklists/commits/main')
+        sync.fetch('https://raw.githubusercontent.com/hagezi/dns-blocklists/' + commit + '/LICENSE')
+        sync.fetch('https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-linux-amd64-v1-v1.19.34.gz')
+        self.assertEqual(self.requests[0].get_header('Authorization'), 'Bearer dummy-token')
+        self.assertEqual(self.requests[0].get_header('Accept'), 'application/vnd.github+json')
+        self.assertIsNone(self.requests[1].get_header('Authorization'))
+        self.assertIsNone(self.requests[2].get_header('Authorization'))
+
+    def test_no_token_no_auth_header(self):
+        with patch.dict(os.environ, {'GITHUB_API_TOKEN': ''}):
+            sync.fetch('https://api.github.com/repos/Ru1n9527/adblock-mrs/git/ref/heads/dist')
+        self.assertIsNone(self.requests[-1].get_header('Authorization'))
+
+    def test_rate_limit_403_is_failure_without_token_leak(self):
+        error = urllib.error.HTTPError('https://api.github.com/x', 403, 'rate limit exceeded', {'x-ratelimit-remaining': '0'}, None)
+        with patch.object(sync.urllib.request, 'urlopen', side_effect=error), patch.object(sync.time, 'sleep'):
+            with self.assertRaises(sync.Failure) as ctx:
+                sync.fetch('https://api.github.com/repos/hagezi/dns-blocklists/commits/main')
+        self.assertIn('rate limit', str(ctx.exception))
+        self.assertNotIn('dummy-token', str(ctx.exception))
+        self.assertNotIn('Authorization', str(ctx.exception))
+
+    def test_404_still_propagates_for_missing_dist(self):
+        error = urllib.error.HTTPError('https://api.github.com/x', 404, 'Not Found', {}, None)
+        with patch.object(sync.urllib.request, 'urlopen', side_effect=error):
+            with self.assertRaises(urllib.error.HTTPError):
+                sync.fetch('https://api.github.com/repos/Ru1n9527/adblock-mrs/git/ref/heads/dist')
+
+    def test_transient_503_retried_then_succeeds(self):
+        error = urllib.error.HTTPError('https://api.github.com/x', 503, 'unavailable', {}, None)
+        responses = [error, FakeResponse(data=b'payload', url='https://api.github.com/x')]
+        def flaky(req, timeout=0):
+            item = responses.pop(0)
+            if isinstance(item, Exception):
+                raise item
+            return item
+        with patch.object(sync.urllib.request, 'urlopen', side_effect=flaky), patch.object(sync.time, 'sleep') as sleep:
+            self.assertEqual(sync.fetch('https://api.github.com/repos/x/y'), b'payload')
+        sleep.assert_called_once()
+
+class WorkflowTests(unittest.TestCase):
+    def test_build_token_is_read_only_and_absent_from_publish(self):
+        workflow = (Path(__file__).resolve().parents[1] / '.github' / 'workflows' / 'sync.yml').read_text()
+        self.assertIn('permissions: {}', workflow)
+        self.assertIn('contents: read', workflow)
+        self.assertIn('persist-credentials: false', workflow)
+        build, publish = workflow.split('  publish:', 1)
+        self.assertIn('GITHUB_API_TOKEN: ${{ github.token }}', build)
+        self.assertNotIn('GITHUB_API_TOKEN', publish)
 
 if __name__=='__main__': unittest.main()
