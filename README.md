@@ -35,6 +35,7 @@ PRO mini 沿用 Pro 的拦截取舍，只是裁剪长尾/体积；条目更少�
 - 完整执行 **text → MRS → text**，独立检查每条回转语法并做全量集合相等与数量核验。
 - 只有全部成功后，独立最小写权限 job 原子推进 `dist` Git 分支。下载/转换/验证失败不会触碰上一版。非 force push 与旧 dist commit 守卫防并发覆盖。
 - 规则语义集合、MRS 和许可证均未变化时，不新建 dist commit、不发布；仅上游时间注释变化也不会无意义发布。此时 metadata 保持上次真正发布的来源，而本次检查记录留在 Actions。
+- 解析上游 commit 与读取 `dist` 引用走 `api.github.com`；工作流把本次运行的临时只读 `github.token` 以 `GITHUB_API_TOKEN` 传给构建步骤，避免共享 runner IP 的未认证 60 次/小时限流。该头只发给 `api.github.com`，不会发往 raw/Release 下载，也不进日志或产物；429/5xx/网络错误有最多 3 次退避重试，真正限流仍直接失败，失败同样不改 `dist`。
 
 [`dist`](https://github.com/Ru1n9527/adblock-mrs/tree/dist) 包含：
 
@@ -68,7 +69,7 @@ PRO mini 沿用 Pro 的拦截取舍，只是裁剪长尾/体积；条目更少�
 
 ## 供应链与权限
 
-见 [SECURITY.md](SECURITY.md)。Python 标准库，无 pip/npm 安装；Actions 依赖全 SHA 固定。构建 job 只有 `contents: read`，不注入 PAT/部署密钥；发布 job 只有 `contents: write`，只处理白名单数据，不运行下载的二进制；checkout 均不持久化认证。GitHub_TOKEN 只在发布 push 时以临时配置提供，工作流不需要仓库 Secrets。
+见 [SECURITY.md](SECURITY.md)。Python 标准库，无 pip/npm 安装；Actions 依赖全 SHA 固定。构建 job 只有 `contents: read`，不注入 PAT/部署密钥；仅以 `GITHUB_API_TOKEN` 接收本次运行临时只读的 `github.token`，只随 `https://api.github.com/` 元数据请求发送，不发给 raw/Release 下载地址，不进日志与产物，转换器子进程使用不含该变量的干净环境。发布 job 只有 `contents: write`，只处理白名单数据，不运行下载的二进制；checkout 均不持久化认证。push 用的 GitHub_TOKEN 只在发布 job 内以临时配置提供，工作流不需要仓库 Secrets。
 
 本仓库不包含任何设备配置、订阅凭据、API secret、设备路径或个人运行日志。只同步公开规则和可复现流水线。
 
